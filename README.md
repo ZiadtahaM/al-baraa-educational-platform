@@ -54,10 +54,20 @@ Returns aggregated payout calculations, completed minutes, and academy retained 
 
 ## Local Verification
 
-Run the repository domain test from its root:
+Run the repository invariant tests:
 
 ```bash
 node scripts/albaraa.invariants.test.mjs
 ```
 
 This is a code-level check, not proof of deployed authentication, Cloudflare bindings, external integrations or production persistence. Other checks are listed in `package.json`; their presence does not imply they all passed.
+
+## Status
+
+Prototype. Domain logic is covered by the invariant tests in `scripts/`; Cloudflare Pages/D1 deployment and end-to-end login, role and persistence checks are still open (see [PR #7](https://github.com/ZiadtahaM/al-baraa-educational-platform/pull/7)).
+
+## License
+
+MIT - see [LICENSE](LICENSE).
+
+The verification lever validates Ubiquitous Language compliance, integer balance calculations, zero-leakage conservation equations, low-balance alert boundaries, insufficient balance rejections, and disk persistence.
