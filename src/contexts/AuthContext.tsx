@@ -70,9 +70,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         const role = email.startsWith('admin') ? 'admin' : email.startsWith('teacher') ? 'teacher' : 'student';
         const fallbackUser: User = {
           id: `usr-${role}-01`,
-          name: role === 'admin' ? 'مدير المنصة' : role === 'teacher' ? 'الشيخ أحمد صابر' : 'عمر الشريف',
+          fullNameAr: role === 'admin' ? 'مدير المنصة' : role === 'teacher' ? 'الشيخ أحمد صابر' : 'عمر الشريف',
+          fullNameEn: role === 'admin' ? 'Platform Admin' : role === 'teacher' ? 'Sheikh Ahmed Saber' : 'Omar ElSherif',
           email,
           role: role as UserRole,
+          country: 'EG',
+          timezone: 'Africa/Cairo',
+          isActive: true,
+          emailVerified: true,
           createdAt: new Date().toISOString()
         };
         setUser(fallbackUser);
