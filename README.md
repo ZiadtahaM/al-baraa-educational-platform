@@ -1,8 +1,11 @@
 # Al-Baraa Academy OS
 
-## Live Demo
+## Prototype build (interface only)
 
-https://al-baraa-educational-platform.vercel.app
+https://al-baraa-educational-platform.vercel.app - the React interface with sample
+data: screens, flows and the wallet ledger demo. No API runs on that deployment;
+every path, including /health, /ready and /api/albaraa/students, returns the SPA
+HTML rather than JSON.
 
 Prepaid Lesson Minute Ledger and Teacher Payout Settlement Platform for Arabic and Quranic Academies.
 
@@ -33,7 +36,10 @@ The application runs a unified React frontend and a secured API server on port 8
 - Security: HMAC-SHA256 signed session tokens, SHA-256 password hashing, and role-based route guards.
 - Persistence: SQLite database with write-ahead logging (WAL) and Cloudflare D1 compatibility.
 
-## API Reference
+## API reference (local server only)
+
+These routes answer when the server runs locally on port 8093 (`node server-api.mjs`).
+They are not deployed: on the hosted build the same paths return the SPA HTML.
 
 ### GET /health and GET /ready
 Dual-probe liveness and readiness health checks returning active student counts, teacher directory, and persistence status.
